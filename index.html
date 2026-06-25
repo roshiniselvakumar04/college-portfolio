@@ -1,0 +1,1542 @@
+Everest university · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everest University | Excellence in Education Since 1985</title>
+    <style>
+        /* ===== CSS RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+ 
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --secondary: #ed8936;
+            --accent: #38a169;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg: #f7fafc;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+ 
+        html {
+            scroll-behavior: smooth;
+        }
+ 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+ 
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+ 
+        img {
+            max-width: 100%;
+            display: block;
+        }
+ 
+        /* ===== 1. STICKY NAVBAR ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+ 
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+ 
+        .nav-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+ 
+        .nav-logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+ 
+        .nav-logo-text span {
+            color: var(--secondary);
+        }
+ 
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+ 
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text);
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+ 
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+ 
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+ 
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+ 
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+ 
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+ 
+        /* ===== 2. HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 5%;
+            background: 
+                linear-gradient(135deg, rgba(26, 54, 93, 0.9), rgba(44, 82, 130, 0.85)),
+                url('https://picsum.photos/1920/1080?random=1') center/cover no-repeat;
+            color: var(--white);
+        }
+ 
+        .hero-content {
+            max-width: 800px;
+        }
+ 
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+ 
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+ 
+        .hero h1 span {
+            color: var(--secondary);
+        }
+ 
+        .hero-tagline {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+ 
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+ 
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+ 
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--white);
+        }
+ 
+        .btn-primary:hover {
+            background: #dd6b20;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(237, 137, 54, 0.3);
+        }
+ 
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+ 
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+ 
+        /* ===== 3. STATS SECTION ===== */
+        .stats {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+ 
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+ 
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 16px;
+            color: var(--white);
+            box-shadow: var(--shadow-lg);
+        }
+ 
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+ 
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+ 
+        .stat-number::after {
+            content: attr(data-suffix);
+            font-size: 1.5rem;
+        }
+ 
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+ 
+        /* ===== SECTION STYLES ===== */
+        section {
+            padding: 5rem 5%;
+        }
+ 
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+ 
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+ 
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+ 
+        .section-divider {
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+ 
+        /* ===== 4. COURSES SECTION ===== */
+        .courses {
+            background: var(--bg);
+        }
+ 
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+ 
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+ 
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+ 
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+ 
+        .course-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            opacity: 1;
+            transform: scale(1);
+        }
+ 
+        .course-card.hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+ 
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+ 
+        .course-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+ 
+        .course-content {
+            padding: 1.5rem;
+        }
+ 
+        .course-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--bg);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+ 
+        .course-content h3 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+ 
+        .course-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+ 
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--bg);
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+ 
+        /* ===== 5. ADMISSIONS SECTION ===== */
+        .admissions {
+            background: var(--white);
+        }
+ 
+        .fee-table-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+ 
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+ 
+        .fee-table th,
+        .fee-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+        }
+ 
+        .fee-table th {
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.3s;
+        }
+ 
+        .fee-table th:hover {
+            background: var(--primary-light);
+        }
+ 
+        .fee-table th::after {
+            content: ' ↕';
+            opacity: 0.5;
+        }
+ 
+        .fee-table th.sort-asc::after {
+            content: ' ↑';
+            opacity: 1;
+        }
+ 
+        .fee-table th.sort-desc::after {
+            content: ' ↓';
+            opacity: 1;
+        }
+ 
+        .fee-table tbody tr:nth-child(even) {
+            background: var(--bg);
+        }
+ 
+        .fee-table tbody tr:hover {
+            background: #edf2f7;
+        }
+ 
+        .apply-section {
+            text-align: center;
+            margin-top: 3rem;
+        }
+ 
+        /* ===== 6. FACILITIES SECTION ===== */
+        .facilities {
+            background: var(--bg);
+        }
+ 
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+ 
+        .facility-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+ 
+        .facility-card:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+ 
+        .facility-card:hover .facility-icon {
+            transform: scale(1.2);
+            background: var(--secondary);
+        }
+ 
+        .facility-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+        }
+ 
+        .facility-card h3 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+ 
+        .facility-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+ 
+        /* ===== 7. GALLERY SECTION ===== */
+        .gallery {
+            background: var(--white);
+        }
+ 
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+ 
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+ 
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+ 
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+ 
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 54, 93, 0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+ 
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+ 
+        .gallery-overlay span {
+            color: var(--white);
+            font-weight: 600;
+        }
+ 
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+ 
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+ 
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 8px;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+ 
+        .lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+ 
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3rem;
+            color: var(--white);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+ 
+        .lightbox-close:hover {
+            color: var(--secondary);
+        }
+ 
+        /* ===== 8. CONTACT SECTION ===== */
+        .contact {
+            background: var(--bg);
+        }
+ 
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+ 
+        .contact-info h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+ 
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+ 
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+ 
+        .contact-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+ 
+        .contact-item p {
+            color: var(--text-light);
+        }
+ 
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background: var(--primary-light);
+            border-radius: 16px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+ 
+        .map-placeholder iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+ 
+        .contact-form-wrapper {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+ 
+        .contact-form-wrapper h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+ 
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+ 
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+ 
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+ 
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.1);
+        }
+ 
+        .form-group input.error,
+        .form-group textarea.error {
+            border-color: #e53e3e;
+        }
+ 
+        .form-group .error-message {
+            color: #e53e3e;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+ 
+        .form-group.has-error .error-message {
+            display: block;
+        }
+ 
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+ 
+        /* ===== MODAL ===== */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            padding: 1rem;
+        }
+ 
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+ 
+        .modal-content {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s;
+        }
+ 
+        .modal.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+ 
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+ 
+        .modal-header h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+ 
+        .modal-close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+ 
+        .modal-close:hover {
+            color: var(--text);
+        }
+ 
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 3rem 5% 1.5rem;
+        }
+ 
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+ 
+        .footer-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+ 
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 2;
+        }
+ 
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+ 
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+ 
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                box-shadow: var(--shadow-lg);
+                transform: translateY(-150%);
+                transition: transform 0.3s;
+            }
+ 
+            .nav-links.active {
+                transform: translateY(0);
+            }
+ 
+            .nav-toggle {
+                display: flex;
+            }
+ 
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+ 
+            .hero h1 {
+                font-size: 2rem;
+            }
+ 
+            .hero-tagline {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+ 
+    <!-- 1. STICKY NAVBAR -->
+    <nav class="navbar">
+        <a href="#home" class="nav-logo">
+            <div class="nav-logo-icon">EU</div>
+            <div class="nav-logo-text">Everest <span>University</span></div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#facilities">Facilities</a></li>
+            <li><a href="#admissions">Admissions</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+ 
+    <!-- 2. HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">🎓 Established 1985</div>
+            <h1>Welcome to <span>Everest University</span></h1>
+            <p class="hero-tagline">Empowering minds, shaping futures. Join a legacy of excellence in education, research, and innovation.</p>
+            <div class="hero-buttons">
+                <a href="#admissions" class="btn btn-primary">📝 Apply Now</a>
+                <a href="#courses" class="btn btn-secondary">📚 Explore Courses</a>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- 3. STATS SECTION -->
+    <section class="stats" id="about">
+        <div class="section-header">
+            <h2>Our Legacy in Numbers</h2>
+            <p>Four decades of academic excellence and student success</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🎓</div>
+                <div class="stat-number" data-target="15000" data-suffix="+">0</div>
+                <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-number" data-target="45" data-suffix="+">0</div>
+                <div class="stat-label">Courses Offered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-number" data-target="40" data-suffix="">0</div>
+                <div class="stat-label">Years of Excellence</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💼</div>
+                <div class="stat-number" data-target="95" data-suffix="%">0</div>
+                <div class="stat-label">Placement Rate</div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- 4. COURSES SECTION -->
+    <section class="courses" id="courses">
+        <div class="section-header">
+            <h2>Our Programs</h2>
+            <p>Discover a wide range of undergraduate and postgraduate programs</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="engineering">Engineering</button>
+            <button class="filter-btn" data-filter="arts">Arts</button>
+            <button class="filter-btn" data-filter="commerce">Commerce</button>
+        </div>
+        <div class="courses-grid">
+            <div class="course-card" data-category="engineering">
+                <div class="course-image">💻</div>
+                <div class="course-content">
+                    <span class="course-category">Engineering</span>
+                    <h3>B.Tech Computer Science</h3>
+                    <p>Learn cutting-edge technologies including AI, ML, and cloud computing.</p>
+                    <div class="course-meta">
+                        <span>⏱ 4 Years</span>
+                        <span>💰 ₹1,20,000/year</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card" data-category="engineering">
+                <div class="course-image">⚡</div>
+                <div class="course-content">
+                    <span class="course-category">Engineering</span>
+                    <h3>B.Tech Electrical Engineering</h3>
+                    <p>Master power systems, electronics, and renewable energy technologies.</p>
+                    <div class="course-meta">
+                        <span>⏱ 4 Years</span>
+                        <span>💰 ₹1,10,000/year</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card" data-category="arts">
+                <div class="course-image">🎨</div>
+                <div class="course-content">
+                    <span class="course-category">Arts</span>
+                    <h3>BA English Literature</h3>
+                    <p>Explore classic and contemporary literature with critical analysis.</p>
+                    <div class="course-meta">
+                        <span>⏱ 3 Years</span>
+                        <span>💰 ₹45,000/year</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card" data-category="arts">
+                <div class="course-image">🎭</div>
+                <div class="course-content">
+                    <span class="course-category">Arts</span>
+                    <h3>BA Psychology</h3>
+                    <p>Understand human behavior and mental processes in depth.</p>
+                    <div class="course-meta">
+                        <span>⏱ 3 Years</span>
+                        <span>💰 ₹50,000/year</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card" data-category="commerce">
+                <div class="course-image">📊</div>
+                <div class="course-content">
+                    <span class="course-category">Commerce</span>
+                    <h3>BBA Business Administration</h3>
+                    <p>Develop management and entrepreneurship skills for the modern world.</p>
+                    <div class="course-meta">
+                        <span>⏱ 3 Years</span>
+                        <span>💰 ₹75,000/year</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card" data-category="commerce">
+                <div class="course-image">💹</div>
+                <div class="course-content">
+                    <span class="course-category">Commerce</span>
+                    <h3>B.Com Accounting & Finance</h3>
+                    <p>Master financial analysis, taxation, and corporate accounting.</p>
+                    <div class="course-meta">
+                        <span>⏱ 3 Years</span>
+                        <span>💰 ₹60,000/year</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- 5. ADMISSIONS SECTION -->
+    <section class="admissions" id="admissions">
+        <div class="section-header">
+            <h2>Admissions 2026-27</h2>
+            <p>View our fee structure and begin your journey with Everest University</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="fee-table-container">
+            <table class="fee-table" id="feeTable">
+                <thead>
+                    <tr>
+                        <th data-type="string">Course</th>
+                        <th data-type="string">Duration</th>
+                        <th data-type="number">Annual Fee (₹)</th>
+                        <th data-type="number">Seats Available</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>B.Tech Computer Science</td>
+                        <td>4 Years</td>
+                        <td>1,20,000</td>
+                        <td>120</td>
+                    </tr>
+                    <tr>
+                        <td>B.Tech Electrical Engg.</td>
+                        <td>4 Years</td>
+                        <td>1,10,000</td>
+                        <td>90</td>
+                    </tr>
+                    <tr>
+                        <td>BA English Literature</td>
+                        <td>3 Years</td>
+                        <td>45,000</td>
+                        <td>60</td>
+                    </tr>
+                    <tr>
+                        <td>BA Psychology</td>
+                        <td>3 Years</td>
+                        <td>50,000</td>
+                        <td>60</td>
+                    </tr>
+                    <tr>
+                        <td>BBA Business Admin.</td>
+                        <td>3 Years</td>
+                        <td>75,000</td>
+                        <td>80</td>
+                    </tr>
+                    <tr>
+                        <td>B.Com Accounting</td>
+                        <td>3 Years</td>
+                        <td>60,000</td>
+                        <td>100</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="apply-section">
+            <button class="btn btn-primary" id="openModal">📝 Apply Now</button>
+        </div>
+    </section>
+ 
+    <!-- 6. FACILITIES SECTION -->
+    <section class="facilities" id="facilities">
+        <div class="section-header">
+            <h2>Campus Facilities</h2>
+            <p>World-class infrastructure to support your academic journey</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="facilities-grid">
+            <div class="facility-card">
+                <div class="facility-icon">📚</div>
+                <h3>Central Library</h3>
+                <p>Over 50,000 books, digital resources, and quiet study zones available 24/7.</p>
+            </div>
+            <div class="facility-card">
+                <div class="facility-icon">🔬</div>
+                <h3>Research Labs</h3>
+                <p>State-of-the-art laboratories equipped with modern instruments and technology.</p>
+            </div>
+            <div class="facility-card">
+                <div class="facility-icon">⚽</div>
+                <h3>Sports Complex</h3>
+                <p>Olympic-sized pool, indoor courts, gymnasium, and outdoor playing fields.</p>
+            </div>
+            <div class="facility-card">
+                <div class="facility-icon">🏠</div>
+                <h3>Hostel Accommodation</h3>
+                <p>Comfortable rooms with modern amenities for 3,000+ students.</p>
+            </div>
+            <div class="facility-card">
+                <div class="facility-icon">🍽️</div>
+                <h3>Food Court</h3>
+                <p>Multiple cuisines, hygienic food preparation, and affordable pricing.</p>
+            </div>
+            <div class="facility-card">
+                <div class="facility-icon">📶</div>
+                <h3>Campus Wi-Fi</h3>
+                <p>High-speed internet coverage across the entire campus for seamless connectivity.</p>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- 7. GALLERY SECTION -->
+    <section class="gallery" id="gallery">
+        <div class="section-header">
+            <h2>Campus Gallery</h2>
+            <p>Take a visual tour of our beautiful campus</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=600&h=400&fit=crop" alt="Main Building">
+                <div class="gallery-overlay"><span>🏛️ Main Building</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&h=400&fit=crop" alt="Library Interior">
+                <div class="gallery-overlay"><span>📚 Library Interior</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop" alt="Computer Lab">
+                <div class="gallery-overlay"><span>💻 Computer Lab</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=600&h=400&fit=crop" alt="Sports Ground">
+                <div class="gallery-overlay"><span>⚽ Sports Ground</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&h=400&fit=crop" alt="Auditorium">
+                <div class="gallery-overlay"><span>🎭 Auditorium</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=600&h=400&fit=crop" alt="Campus Garden">
+                <div class="gallery-overlay"><span>🌿 Campus Garden</span></div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightboxImg" src="" alt="Gallery Image">
+    </div>
+ 
+    <!-- 8. CONTACT SECTION -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2>Contact Us</h2>
+            <p>Get in touch with our admissions team</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4>Address</h4>
+                        <p>Everest University Campus,<br>Knowledge Park, Sector 62,<br>New Delhi - 110001, India</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+91 11 2345 6789<br>+91 98765 43210</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>admissions@everestuniversity.edu<br>info@everestuniversity.edu</p>
+                    </div>
+                </div>
+                <div class="map-placeholder">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.0!2d77.0!3d28.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDM2JzAuMCJOIDc3wrAwMCcwLjAiRQ!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="contact-form-wrapper">
+                <h3>Send a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                        <span class="error-message">Please enter your name</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-message">Please enter a valid email</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required>
+                        <span class="error-message">Please enter a subject</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="4" required></textarea>
+                        <span class="error-message">Please enter your message</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- APPLICATION MODAL -->
+    <div class="modal" id="applicationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Apply for Admission</h3>
+                <span class="modal-close" id="closeModal">&times;</span>
+            </div>
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="appName">Full Name *</label>
+                    <input type="text" id="appName" required>
+                    <span class="error-message">Please enter your name</span>
+                </div>
+                <div class="form-group">
+                    <label for="appEmail">Email *</label>
+                    <input type="email" id="appEmail" required>
+                    <span class="error-message">Please enter a valid email</span>
+                </div>
+                <div class="form-group">
+                    <label for="appPhone">Phone *</label>
+                    <input type="tel" id="appPhone" required>
+                    <span class="error-message">Please enter your phone number</span>
+                </div>
+                <div class="form-group">
+                    <label for="appCourse">Select Course *</label>
+                    <input type="text" id="appCourse" placeholder="e.g., B.Tech Computer Science" required>
+                    <span class="error-message">Please select a course</span>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+            </form>
+        </div>
+    </div>
+ 
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Everest University</h4>
+                <p>Established in 1985, we have been committed to academic excellence and holistic development for over four decades.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#about">About Us</a><br>
+                <a href="#courses">Programs</a><br>
+                <a href="#admissions">Admissions</a><br>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>📍 Knowledge Park, Sector 62<br>
+                📞 +91 11 2345 6789<br>
+                ✉️ info@everestuniversity.edu</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Everest University. All Rights Reserved.
+        </div>
+    </footer>
+ 
+    <script>
+        // ===== MOBILE NAV TOGGLE =====
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+ 
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+ 
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+ 
+        // ===== 3. ANIMATED COUNTERS =====
+        const statNumbers = document.querySelectorAll('.stat-number');
+ 
+        const animateCounter = (element) => {
+            const target = parseInt(element.dataset.target);
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+ 
+            const updateCounter = () => {
+                current += step;
+                if (current < target) {
+                    element.textContent = Math.floor(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target;
+                }
+            };
+ 
+            updateCounter();
+        };
+ 
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target;
+                    if (!statNumber.classList.contains('animated')) {
+                        animateCounter(statNumber);
+                        statNumber.classList.add('animated');
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+ 
+        statNumbers.forEach(num => statsObserver.observe(num));
+ 
+        // ===== 4. COURSE FILTER =====
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const courseCards = document.querySelectorAll('.course-card');
+ 
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                courseCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+ 
+        // ===== 5. SORTABLE TABLE =====
+        const feeTable = document.getElementById('feeTable');
+        const headers = feeTable.querySelectorAll('th');
+        let currentSort = { column: -1, direction: 'asc' };
+ 
+        headers.forEach((header, index) => {
+            header.addEventListener('click', () => {
+                const tbody = feeTable.querySelector('tbody');
+                const rows = Array.from(tbody.querySelectorAll('tr'));
+                const type = header.dataset.type;
+ 
+                let direction = 'asc';
+                if (currentSort.column === index && currentSort.direction === 'asc') {
+                    direction = 'desc';
+                }
+ 
+                headers.forEach(h => h.classList.remove('sort-asc', 'sort-desc'));
+                header.classList.add(direction === 'asc' ? 'sort-asc' : 'sort-desc');
+ 
+                rows.sort((a, b) => {
+                    let aVal = a.cells[index].textContent.trim();
+                    let bVal = b.cells[index].textContent.trim();
+ 
+                    if (type === 'number') {
+                        aVal = parseInt(aVal.replace(/[^0-9]/g, ''));
+                        bVal = parseInt(bVal.replace(/[^0-9]/g, ''));
+                    }
+ 
+                    if (direction === 'asc') {
+                        return aVal > bVal ? 1 : -1;
+                    } else {
+                        return aVal < bVal ? 1 : -1;
+                    }
+                });
+ 
+                rows.forEach(row => tbody.appendChild(row));
+                currentSort = { column: index, direction };
+            });
+        });
+ 
+        // ===== 7. LIGHTBOX =====
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.querySelector('.lightbox-close');
+ 
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+ 
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+ 
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox(); });
+ 
+        // ===== 8. CONTACT FORM =====
+        const contactForm = document.getElementById('contactForm');
+ 
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+ 
+            contactForm.querySelectorAll('input, textarea').forEach(field => {
+                const formGroup = field.closest('.form-group');
+                formGroup.classList.remove('has-error');
+                field.classList.remove('error');
+ 
+                if (!field.value.trim()) {
+                    isValid = false;
+                    formGroup.classList.add('has-error');
+                    field.classList.add('error');
+                }
+ 
+                if (field.type === 'email' && field.value) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(field.value)) {
+                        isValid = false;
+                        formGroup.classList.add('has-error');
+                        field.classList.add('error');
+                    }
+                }
+            });
+ 
+            if (isValid) {
+                alert('Thank you for your message! We will get back to you soon.');
+                contactForm.reset();
+            }
+        });
+ 
+        // ===== APPLICATION MODAL =====
+        const modal = document.getElementById('applicationModal');
+        const openModalBtn = document.getElementById('openModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const applicationForm = document.getElementById('applicationForm');
+ 
+        openModalBtn.addEventListener('click', () => {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+ 
+        const closeModal = () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+ 
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('active')) closeModal(); });
+ 
+        applicationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+ 
+            applicationForm.querySelectorAll('input').forEach(field => {
+                const formGroup = field.closest('.form-group');
+                formGroup.classList.remove('has-error');
+                field.classList.remove('error');
+ 
+                if (!field.value.trim()) {
+                    isValid = false;
+                    formGroup.classList.add('has-error');
+                    field.classList.add('error');
+                }
+ 
+                if (field.type === 'email' && field.value) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(field.value)) {
+                        isValid = false;
+                        formGroup.classList.add('has-error');
+                        field.classList.add('error');
+                    }
+                }
+            });
+ 
+            if (isValid) {
+                alert('Application submitted successfully! Our admissions team will contact you shortly.');
+                applicationForm.reset();
+                closeModal();
+            }
+        });
+    </script>
+ 
+</body>
+</html>
